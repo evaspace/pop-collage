@@ -1,0 +1,25 @@
+:root{--ground:#F6EEDF;--tone:#EBE0CB;--ink:#0E1311;--main:#C0ADE7;--main-deep:#A892DA;--accent:#FFD006;--sun:#F7B519;--mag:#E92A76;--teal:#23A89E;--m:clamp(16px,4vw,32px);--gap:clamp(64px,8vw,120px);--cut:clamp(20px,4vw,64px)}
+html{overflow-x:clip}
+main>section{position:relative;isolation:isolate;padding:var(--gap) var(--m)}
+main>section::before,main>section::after{content:"";position:absolute;inset:calc(-1*var(--cut)) 0 0;pointer-events:none;clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%)}
+main>section:nth-of-type(even)::before,main>section:nth-of-type(even)::after{clip-path:polygon(0 0,100% var(--cut),100% 100%,0 100%)}
+main>section::before{z-index:-2;background:var(--bg,var(--ground))}
+main>section::after{z-index:-1;background-repeat:no-repeat}
+main>section:first-child::before,main>section:first-child::after{inset:-120px 0 0;clip-path:none}
+.pop-main{--bg:var(--main)}
+.pop-main::after{background-image:url(img/decor/dots-mag.svg),url(img/decor/rays-main.svg);background-size:min(70vw,620px),max(230vw,2800px);background-position:-2px -2px,66% 48%}
+.pop-sun{--bg:var(--sun)}
+.pop-sun::after{background-image:url(img/decor/dots-mag.svg),url(img/decor/rays-sun.svg);background-size:min(60vw,520px),max(230vw,2800px);background-position:-2px -2px,50% 62%}
+.pop-ink{--bg:var(--ink);color:var(--ground)}
+.pop-ink::after{background-image:url(img/decor/burst-mag.svg),url(img/decor/dots-main.svg);background-size:min(96vw,820px),min(70vw,560px);background-position:right -60px bottom -120px,-2px -2px}
+.pop-paper::after{background-image:url(img/decor/dots-main.svg);background-size:min(80vw,640px);background-position:-2px -2px}
+.plate,.card,main>section>h2{background:var(--ground);color:var(--ink);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+main>section>h2{display:table;max-width:min(100%,18ch);padding:10px 18px 12px;margin:0 0 20px}
+.plate{padding:14px 18px}
+.card{padding:24px}
+button{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:var(--accent);color:var(--ink);border-radius:0}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+input,select{border:3px solid var(--ink);background:#fff;color:var(--ink);border-radius:0}
+.fig{display:block;height:auto;position:relative;z-index:1;pointer-events:none;user-select:none}
+.stand{padding-bottom:0!important}
+.stand>.fig,.stand .fig-base{margin-bottom:calc(-1*var(--cut))}
